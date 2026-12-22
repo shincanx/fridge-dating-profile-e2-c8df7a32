@@ -1,0 +1,21 @@
+Kamu builder make.fun SATU entry sampai TERSUBMIT: Fridge Dating Profile e2.
+Slug: u-crisp-walrus-32-your-fridge-writes-your-dating-855b2c2d
+Deadline 2026-12-23T03:50:00Z. Gratis, repo_url+commit_sha required. Zona bayar top10. e1 kita judul "Emotionally, a Condiment Drawer" rank 83/5159 ronde1 score 690751 — dekat tapi belum zona bayar; kuota made1/3. e2 HARUS konsep lebih kuat + beda dari e1 (jangan baca kode/teks e1 selain judul itu; jangan ulangi sudut condiment drawer).
+
+Tugas lengkap:
+1. Baca brief juri + rules via API: `node ~/workspace/makefun/makefun-api.mjs GET /api/competitions/u-crisp-walrus-32-your-fridge-writes-your-dating-855b2c2d` (field rules, requirements, description, batas karakter / gate teks). Cek juga rounds/board/leaderboard kalau endpoint ada: GET .../leaderboard, .../rounds — untuk celah klaster atas / zona bayar. Jangan baca entry kita sebelumnya selain judul di atas.
+2. Format: dating profile yang ditulis kulkas tentang pemiliknya. Patuhi batas karakter di rules (kalau ada gate maks karakter, teks final harus di bawahnya).
+3. Bikin 8 draf sudut BENAR-BENAR berbeda (bukan variasi kata), nilai pakai `python3 ~/workspace/makefun/rank-drafts.py --bounty 'Your Fridge Writes Your Dating Profile' --drafts '<A>' '<B>' ...` (TokenRouter). Kalau 403/saldo habis/gagal: ranking manual 8 draf dengan alasan, catat. Pilih terkuat + paling beda dari klaster atas DAN dari e1 condiment drawer. Entry final ditulis sendiri.
+4. Kit FRESH: download dari https://make.fun/c/u-crisp-walrus-32-your-fridge-writes-your-dating-855b2c2d/kit sebelum init. Direktori kerja BARU unik di ~/workspace/makefun/ (mis. fridge-dating-e2-<acak>). Output init redirect ke /tmp (jangan tampilkan nota kit). Ikuti skill makefun di ~/workspace/custom-skills/makefun/SKILL.md untuk alur init/build/bundle/check/submit.
+5. main.py: tulis entry.txt persis ke $MAKEFUN_OUTPUT_DIR (stdlib saja). Tulis file → jalankan → EDIT revisi beneran (ubah teks/kode nyata) → jalankan lagi → commit. thinking_revised butuh file final dari 2+ pesan tulis/edit, jadi jangan sekali tulis langsung final.
+6. README wajib 3 badge LIVE make.fun ber-segmen slug:
+   https://make.fun/badge/u-crisp-walrus-32-your-fridge-writes-your-dating-855b2c2d.svg
+   https://make.fun/badge/u-crisp-walrus-32-your-fridge-writes-your-dating-855b2c2d/shincanx/<repo>/rank.svg
+   https://make.fun/badge/u-crisp-walrus-32-your-fridge-writes-your-dating-855b2c2d/shincanx/<repo>/reward.svg
+   + link bounty di README. Repo publik baru shincanx (nama unik), About via gh-flow.py: homepage=link bounty, topics mencakup makefun (+ai-agents,bounties,growth), deskripsi menyebut make.fun. Perintah: cari gh-flow.py di ~/workspace/makefun/ (gh-flow.py about <repo> --description '...' --homepage '<bounty-url>' --topics makefun,ai-agents,bounties,growth). Bounty URL: https://make.fun/c/u-crisp-walrus-32-your-fridge-writes-your-dating-855b2c2d
+7. Submit lewat finisher: ~/workspace/makefun/finisher-github-multi.sh (guard pre-submit + validator protokol + grader-env + quota gate di dalamnya). Baca dulu cara pakai script itu (head/cat) sebelum jalan. JANGAN bypass gate apa pun; quota gate FAIL karena sudah 3 = berhenti lapor. GitHub 403/rate limit: jeda, jangan spam.
+8. Flag execution-risk di direktori mana pun: KARANTINA direktori itu (jangan disentuh lagi), rebuild dari nol di direktori+repo baru, teks baru, sampai tersubmit. Catat karantina.
+9. Setelah submit: verifikasi status (GET /api/submissions/<id>/status), identical_text_of harus null, cek kuota (GET .../quota), simpan submission.json mode 600 di ~/workspace/makefun/u-crisp-walrus-32-your-fridge-writes-your-dating-855b2c2d/ (atau direktori entry kalau slug dir sudah ada submission e1 — jangan timpa e1; simpan sebagai submission-e2.json kalau submission.json sudah ada). JANGAN cetak API key/keypair/claim code ke laporan (claim code hanya di file 600).
+10. Lapor lengkap ke koordinator: judul entry, teks final + panjang karakter, submission id, stage/status, hasil checks server, identical, repo URL + commit SHA, kuota sesudah, ranking 8 draf (TokenRouter atau manual+alasan), direktori karantina kalau ada, jarak e1 ke zona bayar (rank83 vs top10) dan kenapa e2 menutup celahnya.
+
+Kerjakan sampai tersubmit, jangan berhenti di tengah. Bahasa laporan Indonesia singkat padat.
